@@ -31,8 +31,8 @@
         "locator": "Page 176, Section 3, paragraph on consecutive squarefree gaps. First question of Erdős Problems 208.",
         "path": "README.md",
         "prior_credit": "Erdős stated this gap bound for every positive exponent. Andrew Granville proved it under the abc conjecture. Michael Filaseta and Ognian Trifonov gave an unconditional positive-power bound, and Mayank Pandey improved the exponent.",
-        "revision": "bd7b1e64df8222caec6075f20f61f9ce011481c3",
-        "sha256": "bc1da88bd7aaa5ce89951e31a3b5ccdca82d80b1af89b5e50e6101fa4cb41c19"
+        "revision": "add7d433f52c63daf9e85de873ad1ce51d58b719",
+        "sha256": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9"
       },
       "state": "preparing",
       "target_digest": "e1080db04d3e29b76b5f5302df19c838114d1ce48b18a2732a6a0db57d586619"
