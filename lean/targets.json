@@ -24,6 +24,30 @@
           "value": "肯定答案将对每个正指数控制所有充分靠后的间隔，且允许常数和起始索引依赖该指数。否定答案则需给出一个固定正指数，并证明每个候选常数都会在任意靠后的某个索引失效。"
         }
       },
+      "review": {
+        "boundary_cases": "The enumeration starts at 1 and excludes 0. A Lean threshold of zero gives a manuscript threshold of one. The inequality includes the first index on the tail.",
+        "correspondence": {
+          "conclusion": "At every index from the threshold onward, the gap is at most the coefficient times the specified power of its lower endpoint.",
+          "correspondence": "The fixed upstream erdos_208.parts.i uses eventual big-O on the natural indices. Positivity turns its norm bound into the displayed inequality. The bound at half the exponent gives Erdős's little-o bound.",
+          "definitions": "The sequence enumerates all positive squarefree integers in increasing order. Lean numbers its first term, 1, with index zero.",
+          "hypotheses": "The exponent is a positive real. The witnesses are a positive real coefficient and a starting index. The question is unconditional.",
+          "reviewer": "site-review-__9RZhWl-D3z0TVOH6uw_SFEvpOqTXbm3v3bAmbtvLk",
+          "scope": "The target covers the first question of Problem 208. Bloom states the proposed logarithmic upper bound in a separate second question.",
+          "source_statement": "Page 176, Section 3 of Erdős's 1981 paper states a little-o bound at every positive exponent. Bloom's Problem 208(i) writes the same family using big-O."
+        },
+        "dependencies": "The statement uses Mathlib's Nat.nth, Squarefree and Real.rpow. Granville's Theorem 3 on page 993 uses the abc conjecture in equation (1) on page 992. For each positive exponent increment, that conjecture bounds c by a constant times the product of distinct primes dividing abc raised to one plus the increment, for coprime positive integers with a plus b equal to c. Under that hypothesis, Theorem 3 places a squarefree integer in the open interval from x to x plus x to the chosen power for sufficiently large x. Using the lower squarefree endpoint as x yields the gap bound with coefficient one. Section 5 on page 1003 gives the proof assuming Theorem 6.",
+        "domains": "The enumeration and indices are natural numbers. The exponent, coefficient, subtraction and power are real. Shifting Lean indices by one gives the manuscript indices.",
+        "evidence": {
+          "audit_sha256": "385a5990bd51c9e491433ee6a191e3c092eeb7f5797adbcea50cf39bb6c51a66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b7e097ac589cd8a366ba6ff88893b7e06389c858f7adb5ded827e7643f66e341"
+        },
+        "nonvacuity": "Every prime is squarefree. The enumeration is infinite and grows without bound, so every tail contains infinitely many gaps with positive lower endpoints.",
+        "preparer": "site-publication-add7d433f52c63daf9e85de873ad1ce51d58b719",
+        "reviewer": "site-review-__9RZhWl-D3z0TVOH6uw_SFEvpOqTXbm3v3bAmbtvLk",
+        "source_sha256": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9",
+        "target_digest": "e1080db04d3e29b76b5f5302df19c838114d1ce48b18a2732a6a0db57d586619"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "add7d433f52c63daf9e85de873ad1ce51d58b719",
         "sha256": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1080db04d3e29b76b5f5302df19c838114d1ce48b18a2732a6a0db57d586619"
     }
   }
