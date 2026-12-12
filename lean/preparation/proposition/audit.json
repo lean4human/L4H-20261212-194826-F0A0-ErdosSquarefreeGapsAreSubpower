@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero fails because four divides zero. One qualifies and occurs at Lean index zero.",
+      "clause": "squarefree-sequence",
+      "conclusion": "For each Lean index, the selected value equals the manuscript term with index one larger. The next Lean value is its immediate successor.",
+      "definitions": "In the naturals, Squarefree means every square divisor comes from a unit. A nonunit square divisor of a positive integer has a prime square divisor.",
+      "dependencies": "The clause uses Nat.nth as increasing enumeration of an infinite satisfying set and Mathlib's Squarefree predicate.",
+      "hypotheses": "Every prime is squarefree, and there are infinitely many primes.",
+      "nonvacuity": "The enumeration begins with 1, 2, 3 and 5. Infinitude supplies a term at every natural index.",
+      "quantifiers": "Nat.nth enumerates the entire set of natural numbers satisfying Squarefree.",
+      "scope_and_credit": "Erdős gives the increasing sequence beginning at 1 in Section 3 on page 176.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero and negative exponents, the implication has a false antecedent.",
+      "clause": "positive-real-exponent",
+      "conclusion": "The bound must hold for each positive real exponent, including arbitrarily small ones.",
+      "definitions": "The exponent applies to the smaller squarefree number in the gap.",
+      "dependencies": "The clause uses the strict order on the real numbers.",
+      "hypotheses": "The test 0 < ε selects exactly the positive exponents in the manuscript.",
+      "nonvacuity": "For each positive exponent, half that exponent also satisfies the hypothesis.",
+      "quantifiers": "The outer universal quantifier ranges over real exponents. Both witnesses are chosen after the exponent.",
+      "scope_and_credit": "Erdős requires every positive exponent on page 176. Bloom retains that quantifier in the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any nonnegative coefficient can be raised to at least one.",
+      "clause": "positive-coefficient",
+      "conclusion": "The existential quantifier expresses the constant implicit in the big-O bound.",
+      "definitions": "The coefficient bounds the ratio of the gap to the chosen power of the lower endpoint.",
+      "dependencies": "Positivity of the two quantities lets the norm bound in big-O be written without absolute values.",
+      "hypotheses": "Lean requires a strictly positive real coefficient. The denominator is positive at every index.",
+      "nonvacuity": "Each normalized gap is positive. The same finite coefficient must bound all ratios in the tail.",
+      "quantifiers": "The coefficient can depend on the exponent. A single coefficient works for all indices on the chosen tail.",
+      "scope_and_credit": "The exponent subscript in Bloom's first question indicates the allowed dependence of the coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold zero in Lean corresponds to threshold one in the manuscript. A strict cutoff in Erdős can be increased by one to make it inclusive.",
+      "clause": "eventual-index",
+      "conclusion": "Adding one turns a Lean threshold into a positive manuscript threshold. Subtracting one gives the reverse conversion.",
+      "definitions": "An eventual property for natural indices holds at every index on some tail.",
+      "dependencies": "The clause uses the natural-number order and the index shift for Nat.nth.",
+      "hypotheses": "Lean uses the inclusive cutoff N ≤ n. Shifting both indices by one gives the manuscript cutoff.",
+      "nonvacuity": "Every finite cutoff leaves infinitely many gaps. Their lower endpoints tend to infinity.",
+      "quantifiers": "After the exponent and coefficient are chosen, one threshold must work at every index at or above it.",
+      "scope_and_credit": "Erdős allows the cutoff to depend on the exponent. Bloom asks for the bound at large indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first base is one and every real power of one equals one. For a positive exponent, dividing the half-exponent bound by the full power gives a ratio that tends to zero.",
+      "clause": "left-endpoint-gap-bound",
+      "conclusion": "Dividing by the positive power of the lower endpoint gives exactly the normalized gap bound by the coefficient.",
+      "definitions": "The left side is the real difference of successive squarefree integers. The right side uses the smaller one as the base of the real power.",
+      "dependencies": "The clause uses real coercions and Real.rpow. The little-o argument uses that the lower endpoints tend to infinity.",
+      "hypotheses": "Both terms are cast to reals before subtraction. The enumeration is strictly increasing and the base is at least one.",
+      "nonvacuity": "A disproof needs a fixed positive exponent for which every positive coefficient fails at arbitrarily late indices.",
+      "quantifiers": "The inequality applies simultaneously at every index in the designated tail for the chosen witnesses.",
+      "scope_and_credit": "Granville's 1998 Theorem 3 gives the full bound assuming abc. Filaseta and Trifonov give an unconditional fixed-power bound with a logarithmic factor. Pandey's Theorem 1.1 improves the unconditional power exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b7e097ac589cd8a366ba6ff88893b7e06389c858f7adb5ded827e7643f66e341",
+  "repository": "lean4human/L4H-20261212-194826-F0A0-ErdosSquarefreeGapsAreSubpower",
+  "reviewer_operation": "site-review-__9RZhWl-D3z0TVOH6uw_SFEvpOqTXbm3v3bAmbtvLk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős's 1981 paper states the whole family of little-o bounds in Section 3, page 176. A little-o bound implies a big-O bound at the same exponent. Conversely, the big-O bound at half any positive exponent makes the ratio at the full exponent tend to zero. Bloom's first question and erdos_208.parts.i at commit 9bc65daced6ad17f08f3fada894af359ce75c38b use the big-O formulation. The one-place index shift preserves the entire tail. The five clauses cover the sequence, exponent, coefficient, cutoff and gap inequality. The separate logarithmic question has its own statement. In Mayank Pandey's Squarefree Numbers in Short Intervals, arXiv:2401.13981v3, Section 1, page 2, anchor #S1.p2.2 calls a zero optimal gap exponent “wide open.” The arXiv version history dates v3 to 7 August 2026. This date and bibliography match the current primary and translated open-as-of entries. Erdős's counting asymptotic makes the squarefree value asymptotic to a positive constant times its index. Thus either base yields the same big-O condition at any fixed positive exponent. Admissible exponents are upward closed, and negative exponents fail because every gap is at least one. Pandey's zero infimum therefore expresses the full family in the target. The next sentence credits Granville's conditional result. Granville's separate citation points to Theorem 3 on page 993 and the proof in Section 5 on page 1003 of ABC Allows Us to Count Squarefrees, International Mathematics Research Notices (1998), 991–1009.",
+  "source_digest": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9",
+  "target_id": "proposition"
+}

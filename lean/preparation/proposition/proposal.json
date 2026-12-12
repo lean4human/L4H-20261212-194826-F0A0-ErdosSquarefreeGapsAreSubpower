@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s_1<s_2<\\cdots$ enumerate the positive squarefree integers. A positive integer is squarefree if it is divisible by no square of a prime.",
+      "id": "squarefree-sequence",
+      "lean_fragment": "let s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\varepsilon>0$",
+      "id": "positive-real-exponent",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a real constant $C_{\\varepsilon}>0$",
+      "id": "positive-coefficient",
+      "lean_fragment": "∃ C : ℝ, 0 < C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive integer $N_{\\varepsilon}$ such that every integer $n\\ge N_{\\varepsilon}$ satisfies",
+      "id": "eventual-index",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$s_{n+1}-s_n \\le C_{\\varepsilon}\\,s_n^{\\varepsilon}.$$",
+      "id": "left-endpoint-gap-bound",
+      "lean_fragment": "(s (n + 1) : ℝ) - (s n : ℝ) ≤ C * Real.rpow (s n : ℝ) ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-add7d433f52c63daf9e85de873ad1ce51d58b719",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement captures the first question of Erdős Problem 208. It asks whether every positive exponent gives an eventual gap bound. The constant and starting index can depend on the exponent.",
+      "credit": "Paul Erdős stated the gap question. Andrew Granville derived the proposed bound from the abc conjecture. Michael Filaseta and Ognian Trifonov obtained an unconditional power bound, and Mayank Pandey improved its exponent.",
+      "motivation": "Squarefree integers have a positive average density. The question asks how far apart two successive terms can be, even far along the sequence.",
+      "statement": "Is it true that for every real $\\varepsilon>0$ there exist a real constant $C_{\\varepsilon}>0$ and a positive integer $N_{\\varepsilon}$ such that every integer $n\\ge N_{\\varepsilon}$ satisfies\n\n$$s_{n+1}-s_n \\le C_{\\varepsilon}\\,s_n^{\\varepsilon}.$$",
+      "title": "Erdős’s subpower bound question for gaps between consecutive squarefree integers"
+    },
+    "zh": {
+      "contribution": "这条 Lean 陈述刻画埃尔德什问题集第 208 题第一问。它询问每个正指数是否都给出最终间隔上界，并允许上界常数和起始索引随指数而变。",
+      "credit": "保罗·埃尔德什提出这个间隔问题。安德鲁·格兰维尔从 abc 猜想推出所求上界。迈克尔·菲拉塞塔和奥格尼安·特里福诺夫给出了无条件的幂次上界，马扬克·潘迪改进了该上界的指数。",
+      "motivation": "无平方因子整数具有正的渐近密度。这个问题问的是，沿序列走到足够远时，相邻两项仍可能相隔多远。",
+      "statement": "是否对每个正实数 $\\varepsilon>0$，都存在实常数 $C_{\\varepsilon}>0$ 和正整数 $N_{\\varepsilon}$，使得每个整数 $n\\ge N_{\\varepsilon}$ 都满足\n\n$$s_{n+1}-s_n \\le C_{\\varepsilon}\\,s_n^{\\varepsilon}.$$",
+      "title": "埃尔德什关于相邻无平方因子数间隔的任意正幂上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194826-F0A0-ErdosSquarefreeGapsAreSubpower",
+  "review_scope": {
+    "boundary_cases": "The enumeration starts at 1 and excludes 0. A Lean threshold of zero gives a manuscript threshold of one. The inequality includes the first index on the tail.",
+    "correspondence": {
+      "conclusion": "At every index from the threshold onward, the gap is at most the coefficient times the specified power of its lower endpoint.",
+      "correspondence": "The fixed upstream erdos_208.parts.i uses eventual big-O on the natural indices. Positivity turns its norm bound into the displayed inequality. The bound at half the exponent gives Erdős's little-o bound.",
+      "definitions": "The sequence enumerates all positive squarefree integers in increasing order. Lean numbers its first term, 1, with index zero.",
+      "hypotheses": "The exponent is a positive real. The witnesses are a positive real coefficient and a starting index. The question is unconditional.",
+      "reviewer": "site-review-__9RZhWl-D3z0TVOH6uw_SFEvpOqTXbm3v3bAmbtvLk",
+      "scope": "The target covers the first question of Problem 208. Bloom states the proposed logarithmic upper bound in a separate second question.",
+      "source_statement": "Page 176, Section 3 of Erdős's 1981 paper states a little-o bound at every positive exponent. Bloom's Problem 208(i) writes the same family using big-O."
+    },
+    "dependencies": "The statement uses Mathlib's Nat.nth, Squarefree and Real.rpow. Granville's Theorem 3 on page 993 uses the abc conjecture in equation (1) on page 992. For each positive exponent increment, that conjecture bounds c by a constant times the product of distinct primes dividing abc raised to one plus the increment, for coprime positive integers with a plus b equal to c. Under that hypothesis, Theorem 3 places a squarefree integer in the open interval from x to x plus x to the chosen power for sufficiently large x. Using the lower squarefree endpoint as x yields the gap bound with coefficient one. Section 5 on page 1003 gives the proof assuming Theorem 6.",
+    "domains": "The enumeration and indices are natural numbers. The exponent, coefficient, subtraction and power are real. Shifting Lean indices by one gives the manuscript indices.",
+    "nonvacuity": "Every prime is squarefree. The enumeration is infinite and grows without bound, so every tail contains infinitely many gaps with positive lower endpoints.",
+    "preparer": "site-publication-add7d433f52c63daf9e85de873ad1ce51d58b719",
+    "reviewer": "site-review-__9RZhWl-D3z0TVOH6uw_SFEvpOqTXbm3v3bAmbtvLk",
+    "source_sha256": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9",
+    "target_digest": "e1080db04d3e29b76b5f5302df19c838114d1ce48b18a2732a6a0db57d586619"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Page 176, Section 3, paragraph on consecutive squarefree gaps. First question of Erdős Problems 208.",
+    "path": "README.md",
+    "prior_credit": "Erdős stated this gap bound for every positive exponent. Andrew Granville proved it under the abc conjecture. Michael Filaseta and Ognian Trifonov gave an unconditional positive-power bound, and Mayank Pandey improved the exponent.",
+    "revision": "add7d433f52c63daf9e85de873ad1ce51d58b719",
+    "sha256": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9"
+  },
+  "source_digest": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9",
+  "sources": {
+    "README.md": {
+      "sha256": "997b3f1cbff1f376eac0f352587f42c8cd0eaec4aaf58ce9fc1e0e5b32a054d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)\n∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (s (n + 1) : ℝ) - (s n : ℝ) ≤ C * Real.rpow (s n : ℝ) ε\n\n)\n",
+    "state": "preparing",
+    "target_digest": "e1080db04d3e29b76b5f5302df19c838114d1ce48b18a2732a6a0db57d586619"
+  },
+  "target_id": "proposition"
+}
